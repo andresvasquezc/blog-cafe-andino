@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog | SQL vs NoSQL para Café Andino S.A.S.</title>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#1f2937; --muted:#6b7280; --brand:#0ea5e9; --brand-2:#14b8a6;
+    --card:#f8fafc; --border:#e5e7eb;
+  }
+  *{box-sizing:border-box}
+  body{font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+       margin:0; color:var(--fg); background:var(--bg); line-height:1.65}
+  header{background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#fff; padding:56px 20px}
+  .container{max-width:980px; margin:0 auto; padding:0 20px}
+  h1{font-size:40px; margin:0 0 8px}
+  h2{font-size:28px; margin-top:36px}
+  h3{font-size:22px; margin-top:28px}
+  p.lead{font-size:18px; opacity:.95; max-width:74ch}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; margin:18px 0}
+  pre{background:#0b1020; color:#e5e7eb; border-radius:10px; padding:16px; overflow:auto}
+  figure{background:var(--card); border:1px dashed var(--border); border-radius:14px; padding:14px; text-align:center; margin:18px 0}
+  figcaption{font-size:14px; color:var(--muted); margin-top:8px}
+  table{width:100%; border-collapse:collapse; margin:18px 0; background:#fff; border:1px solid var(--border)}
+  th,td{padding:10px 12px; border-bottom:1px solid var(--border); text-align:left}
+  th{background:#f1f5f9}
+  .pill{display:inline-block; background:#ecfeff; color:#134e4a; border:1px solid #99f6e4; padding:4px 8px; border-radius:999px; font-size:12px; margin:4px 6px 0 0}
+  .small{font-size:14px; color:var(--muted)}
+  .footer{font-size:14px; color:var(--muted); padding:40px 0 60px}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div style="display:inline-block;padding:4px 10px;border-radius:999px;background:#e0f2fe;color:#075985;font-weight:600;font-size:12px;margin-bottom:10px">
+      Actividad – Unidad 6
+    </div>
+    <h1>SQL vs NoSQL en Café Andino S.A.S.</h1>
+    <p class="lead">Comparativo práctico para una empresa con tres sucursales (Pereira, Manizales y Armenia): creación de dos bases de datos, análisis de ventajas y desventajas, procedimiento, conclusiones y bibliografía.</p>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h2>Presentación</h2>
+    <p>Este blog presenta un análisis claro y aplicado sobre el uso de bases de datos <strong>SQL</strong> y <strong>NoSQL</strong> en una empresa colombiana ficticia, <strong>Café Andino S.A.S.</strong>, dedicada a la producción y comercialización de café artesanal con tres sucursales a nivel nacional. Se explica el procedimiento de creación de ambas bases de datos, se incluyen fragmentos de código y se discuten ventajas y desventajas para fundamentar la elección más conveniente.</p>
+    
+  </section>
+
+  <section>
+    <h2>Introducción</h2>
+    <p>En el entorno empresarial, elegir el tipo de base de datos impacta la manera en que se almacenan, protegen y consultan los datos. Las bases de datos <em>relacionales</em> (SQL) priorizan la estructura, las reglas y la consistencia; mientras que las <em>NoSQL</em> se caracterizan por esquemas flexibles y escalabilidad horizontal, útiles para datos cambiantes o de alto volumen. Con base en los contenidos de la <strong>Unidad 6</strong>, se identifican las características funcionales de cada enfoque y se aplican en un caso de uso realista para Café Andino S.A.S.</p>
+  </section>
+
+  <section>
+    <h2>1) Base de datos SQL (MySQL)</h2>
+    <p>Se implementó un modelo relacional en <strong>MySQL</strong> con integridad referencial para gestionar ventas, inventario y sucursales.</p>
+    <figure>
+      <img src="diagrama relacional.png" alt="Diagrama relacional en MySQL Workbench" style="max-width:100%; height:auto;">
+      <figcaption>Figura 1. Diagrama ER propuesto (Sucursales, Productos, Ventas).</figcaption>
+    </figure>
+
+
+
+    <figure>
+      <img src="creacion de bd sql en MySQL Workbench.png" alt="Creación de la base de datos Café Andino en MySQL Workbench" style="max-width:100%; height:auto;">
+      <figcaption>Figura 2. Creación de tablas en MySQL Workbench.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2) Base de datos NoSQL (MongoDB – documental)</h2>
+    <p>Para comparar, se creó una base en <strong>MongoDB Atlas</strong> con la colección <code>ventas</code> que almacena documentos JSON. Este modelo facilita la flexibilidad y el análisis.</p>
+
+
+    <figure>
+      <img src="creacion de bd en mongo.png" alt="Creación de la base de datos Café Andino en MongoDB Atlas" style="max-width:100%; height:auto;">
+      <figcaption>Figura 3. Colección <em>ventas</em> en Atlas.</figcaption>
+    </figure>
+
+  </section>
+
+  <section>
+    <h2>3) Comparativo general</h2>
+    <table>
+      <thead><tr><th>Criterio</th><th>SQL (MySQL)</th><th>NoSQL (MongoDB)</th></tr></thead>
+      <tbody>
+        <tr><td>Estructura</td><td>Relacional, esquema fijo</td><td>Documental, esquema flexible</td></tr>
+        <tr><td>Consistencia</td><td>Alta (ACID)</td><td>Eventual/ajustable</td></tr>
+        <tr><td>Escalabilidad</td><td>Principalmente vertical</td><td>Horizontal (sharding, réplicas)</td></tr>
+        <tr><td>Rendimiento</td><td>Excelente en OLTP</td><td>Muy alto en lecturas masivas/anidadas</td></tr>
+        <tr><td>Modelo de datos</td><td>Normalización y FKs</td><td>Documentos JSON anidados</td></tr>
+      </tbody>
+    </table>
+    <p class="small"><strong>Conclusión técnica:</strong> SQL ofrece orden y garantías transaccionales; NoSQL destaca por flexibilidad y escalado. Un enfoque híbrido aprovecha lo mejor de ambos.</p>
+  </section>
+
+  <section>
+    <h2>Conclusiones</h2>
+    <ul>
+      <li>Ambos enfoques son válidos; la elección depende del objetivo y tipo de datos.</li>
+      <li>Para Café Andino S.A.S., se recomienda un esquema híbrido: MySQL para operaciones y MongoDB para analítica de clientes.</li>
+      <li>El diseño del modelo y los índices es clave para el rendimiento.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Bibliografía</h2>
+    <ul>
+      <li>Beynon-Davies, P. (2014). <em>Sistemas de bases de datos</em>. Editorial Reverté.</li>
+      <li>Escofet, C. M. (2002). <em>El lenguaje SQL</em>. UOC.</li>
+      <li>Godoc, E. (2014). <em>SQL: Los fundamentos del lenguaje</em>. Ediciones ENI.</li>
+      <li>Silberschatz, A., Korth, H., &amp; Sudarshan, S. (2006). <em>Fundamentos de bases de datos</em> (5ª ed.). McGraw-Hill.</li>
+      <li>Universidad Católica de Colombia. (2025). <em>Unidad 6 – Herramientas de bases de datos</em>. Material de curso.</li>
+    </ul>
+  </section>
+
+ 
+</main>
+</body>
+</html>
